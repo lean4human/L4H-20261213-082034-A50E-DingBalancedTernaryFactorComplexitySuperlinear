@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural-number domain includes position zero and follows the one-sided indexing of the source infinite word.",
+      "clause": "alphabet",
+      "conclusion": "The cardinality and asymptotic assertion concern the binary word specified by the initial values and recursive rule.",
+      "definitions": "The two inhabitants of Fin 2 have natural values zero and one, giving exactly the binary alphabet.",
+      "dependencies": "The representation uses natural-number indices and the standard finite type with two inhabitants.",
+      "hypotheses": "The three seed equations and the positive-block feedback apply to this same sequence witness.",
+      "nonvacuity": "Induction on the aligned blocks yields a unique word from the initial block, giving the sequence witness a fixed meaning.",
+      "quantifiers": "The witness ranges over entire sequences on the nonnegative integers and is shared by the initial values, the feedback and the growth claim.",
+      "scope_and_credit": "The alphabet is explicit in Ding’s balanced binary example and agrees with the setup of section six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Block zero is prescribed and block one is the first block computed by the recurrence.",
+      "clause": "initial-values",
+      "conclusion": "The specified letters fix the first block of Ding’s particular feedback sequence.",
+      "definitions": "Indices zero, one and two carry the binary letters zero, one and one in order.",
+      "dependencies": "The indices use natural numerals and the right-hand sides denote the corresponding binary letters.",
+      "hypotheses": "The seed equalities apply unconditionally and precede the quantified recursive rule.",
+      "nonvacuity": "The initial block has exactly one zero, which starts the invariant needed for the feedback construction.",
+      "quantifiers": "All three equalities constrain fixed positions of the same sequence witness.",
+      "scope_and_credit": "The ordered triple is explicitly given with the equations in Ding’s second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For block one the least possible lookup index is zero. The two binary values have sum at most two, so no subtraction saturates.",
+      "clause": "feedback",
+      "conclusion": "The first two letters are copied from different positions of that block. Subtracting their sum from two gives the last letter and preserves balance.",
+      "definitions": "The first two right-hand positions are three times the block number minus one and minus two respectively, with the binary feedback value subtracted from both.",
+      "dependencies": "Earlier natural indices and natural values of binary letters implement the three equations in the original order.",
+      "hypotheses": "At every positive block number the feedback index is strictly earlier than the new block, and the preceding block has one zero by induction.",
+      "nonvacuity": "The two copied letters cannot both be zero. Their sum is one or two and the completion is binary, so the blockwise definition can continue uniquely.",
+      "quantifiers": "Every natural block number at least one satisfies all three displayed equations.",
+      "scope_and_credit": "Ding’s second question specifies the feedback. He cites Campbell and Cloitre for the general ternary balance setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first possible start is zero and the final offset is the positive length minus one.",
+      "clause": "factor-count",
+      "conclusion": "Natural cardinality counts distinct words once, even when a word occurs at more than one starting index.",
+      "definitions": "Functions on the finite set of positions are ordered words. The subtype comprises exactly the occurring contiguous factors in Definition two.",
+      "dependencies": "Function equality compares letters pointwise and proof irrelevance makes the subtype occurrence proof immaterial to equality.",
+      "hypotheses": "The claim concerns positive lengths and allows the occurrence index anywhere in the specified infinite word.",
+      "nonvacuity": "Every positive length has an occurrence starting at zero. The subtype is finite because there are finitely many binary words of each length.",
+      "quantifiers": "Each word of the specified length is counted when some nonnegative starting index realizes its letters at every offset.",
+      "scope_and_credit": "Definition two on pages four and five supplies the factor count used in Ding’s second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes the threshold itself and all greater lengths, excluding length zero from the ratio.",
+      "clause": "superlinear-growth",
+      "conclusion": "Natural multipliers dominate arbitrary real bounds, so the ratio tends to positive infinity exactly when these eventual bounds all hold.",
+      "definitions": "At positive lengths, division by length turns the inequality into an eventual strict lower bound on the complexity ratio.",
+      "dependencies": "The correspondence uses positive division and the Archimedean property for the ratio. The target uses only natural arithmetic and cardinality.",
+      "hypotheses": "The count is for the uniquely specified binary word, and the threshold ensures that each tested length is positive.",
+      "nonvacuity": "Every possible threshold leaves infinitely many eligible lengths, so an empty range or finite set of samples cannot establish the claim.",
+      "quantifiers": "For every natural multiplier there is a positive threshold such that every length at or above it satisfies the strict inequality.",
+      "scope_and_credit": "Ding asks for little omega growth in question two. His fitted quadratic growth and sample count are empirical observations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93216643d00c55e1c193566c5dddf9b59b69137e9168755ea01d9a06753ab96d",
+  "repository": "lean4human/L4H-20261213-082034-A50E-DingBalancedTernaryFactorComplexitySuperlinear",
+  "reviewer_operation": "site-review-nzDIOnYeU96B57MM-bWZvmCMMhYlABcPD917_zm85aA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the alphabet, all three seeds, each feedback equation, the complete count of distinct contiguous factors, and the little omega conclusion for all sufficiently large lengths. The single requested asymptotic claim concerns this specified sequence. The quadratic fit and numerical count in the source provide empirical motivation.",
+  "source_digest": "eeeac2abc47bbadb8633e10bfe74079d2363869aa3e05c7bf31a1c82b46f782c",
+  "target_id": "proposition"
+}

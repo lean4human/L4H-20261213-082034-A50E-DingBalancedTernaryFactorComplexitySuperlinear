@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7c2cda264a2990f4d880518ab9150894d53e8eeb4ecfa93473440540ec0937fb",
-      "source": {
-        "revision": "2b7cbfff6630291617d54baf62932eb2b5c2f454",
-        "path": "README.md",
-        "sha256": "eeeac2abc47bbadb8633e10bfe74079d2363869aa3e05c7bf31a1c82b46f782c",
-        "authors": [
-          "Yubo Ding"
-        ],
-        "locator": "Section thirteen, question two, page forty-one. 第十三节第二问，第四十一页。",
-        "prior_credit": "Yubo Ding formulated the question and reported numerical factor counts for this sequence. Yubo Ding 提出此问，并报告了该序列的因子计数数据。"
-      },
       "reading": {
         "en": {
           "statement": "Let $a:\\mathbb{N}_0\\to\\{0,1\\}$ be the sequence defined below. For each length $\\ell\\ge 1$, define its factor complexity by\n$$\np_a(\\ell)=\\left|\\left\\{(a(i),a(i+1),\\ldots,a(i+\\ell-1)):i\\in\\mathbb{N}_0\\right\\}\\right|.\n$$\nProve that $p_a(\\ell)=\\omega(\\ell)$, that is,\n$$\n\\lim_{\\ell\\to\\infty}\\frac{p_a(\\ell)}{\\ell}=+\\infty.\n$$",
@@ -35,7 +23,43 @@
           "title": "Yubo Ding 的三进制平衡反馈序列因子复杂度超线性问题",
           "value": "本题询问指定的三进制反馈二值序列中，不同连续因子的个数是否最终超过因子长度的每个常数倍。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The fixed initial block covers positions zero through two. The earliest recursive indices are nonnegative and every tested factor length is positive.",
+        "correspondence": {
+          "conclusion": "For every multiplier, all sufficiently large factor lengths have a factor count strictly greater than the multiplier times the length.",
+          "correspondence": "The initial values and earlier-block dependence specify a unique sequence. The finite-word cardinality and eventual threshold quantifiers give the requested limit.",
+          "definitions": "Definition two counts distinct contiguous factors of the infinite word. The Lean subtype requires a word of the specified length to occur at some nonnegative starting index.",
+          "hypotheses": "The sequence has binary letters and starts with zero, one and one. The three feedback equations apply to each positive block number and preserve the balance of each aligned triple.",
+          "reviewer": "site-review-nzDIOnYeU96B57MM-bWZvmCMMhYlABcPD917_zm85aA",
+          "scope": "The claim concerns the specified sequence and the requested superlinear order. Ding’s quadratic fit and length-eighty count are empirical context.",
+          "source_statement": "Yubo Ding explicitly requests superlinear factor complexity for the specified balanced binary sequence in section thirteen, question two, page forty-one of arXiv version one."
+        },
+        "dependencies": "The target imports Mathlib for natural arithmetic, finite types of positions and letters, and the cardinality of the subtype of occurring words.",
+        "domains": "The indices, lengths and thresholds are natural numbers. The letters are binary. The growth claim concerns positive factor lengths.",
+        "evidence": {
+          "audit_sha256": "8d61b08f4764d96757f84feb6d70286bf2ea1018b87e588985b3a87a67542fca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "93216643d00c55e1c193566c5dddf9b59b69137e9168755ea01d9a06753ab96d"
+        },
+        "nonvacuity": "The recurrence constructs a unique infinite word block by block. The factor set always has an occurrence starting at zero and the threshold tests infinitely many lengths.",
+        "preparer": "site-publication-2b7cbfff6630291617d54baf62932eb2b5c2f454",
+        "reviewer": "site-review-nzDIOnYeU96B57MM-bWZvmCMMhYlABcPD917_zm85aA",
+        "source_sha256": "eeeac2abc47bbadb8633e10bfe74079d2363869aa3e05c7bf31a1c82b46f782c",
+        "target_digest": "7c2cda264a2990f4d880518ab9150894d53e8eeb4ecfa93473440540ec0937fb"
+      },
+      "source": {
+        "authors": [
+          "Yubo Ding"
+        ],
+        "locator": "Section thirteen, question two, page forty-one. 第十三节第二问，第四十一页。",
+        "path": "README.md",
+        "prior_credit": "Yubo Ding formulated the question and reported numerical factor counts for this sequence. Yubo Ding 提出此问，并报告了该序列的因子计数数据。",
+        "revision": "2b7cbfff6630291617d54baf62932eb2b5c2f454",
+        "sha256": "eeeac2abc47bbadb8633e10bfe74079d2363869aa3e05c7bf31a1c82b46f782c"
+      },
+      "state": "ready",
+      "target_digest": "7c2cda264a2990f4d880518ab9150894d53e8eeb4ecfa93473440540ec0937fb"
     }
   }
 }

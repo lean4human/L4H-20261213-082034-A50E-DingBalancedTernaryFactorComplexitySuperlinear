@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a:\\mathbb{N}_0\\to\\{0,1\\}$ be the sequence defined below.",
+      "id": "alphabet",
+      "lean_fragment": "∃ a : ℕ → Fin 2,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial values are $(a(0),a(1),a(2))=(0,1,1)$.",
+      "id": "initial-values",
+      "lean_fragment": "a 0 = 0 ∧ a 1 = 1 ∧ a 2 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial values are $(a(0),a(1),a(2))=(0,1,1)$. For every integer $n\\ge 1$, set\n$$\n\\begin{aligned}\na(3n)&=a(3n-1-a(n)),\\\\\na(3n+1)&=a(3n-2-a(n)),\\\\\na(3n+2)&=2-a(3n)-a(3n+1).\n\\end{aligned}\n$$",
+      "id": "feedback",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n →\n      a (3 * n) = a (3 * n - 1 - (a n).val) ∧\n      a (3 * n + 1) = a (3 * n - 2 - (a n).val) ∧\n      (a (3 * n + 2)).val = 2 - (a (3 * n)).val - (a (3 * n + 1)).val) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each length $\\ell\\ge 1$, define its factor complexity by\n$$\np_a(\\ell)=\\left|\\left\\{(a(i),a(i+1),\\ldots,a(i+\\ell-1)):i\\in\\mathbb{N}_0\\right\\}\\right|.\n$$",
+      "id": "factor-count",
+      "lean_fragment": "Nat.card {w : Fin ℓ → Fin 2 //\n        ∃ i : ℕ, ∀ j : Fin ℓ, w j = a (i + j.val)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $p_a(\\ell)=\\omega(\\ell)$, that is,\n$$\n\\lim_{\\ell\\to\\infty}\\frac{p_a(\\ell)}{\\ell}=+\\infty.\n$$",
+      "id": "superlinear-growth",
+      "lean_fragment": "∀ C : ℕ, ∃ N : ℕ, 1 ≤ N ∧ ∀ ℓ : ℕ, N ≤ ℓ →\n      C * ℓ < Nat.card {w : Fin ℓ → Fin 2 //\n        ∃ i : ℕ, ∀ j : Fin ℓ, w j = a (i + j.val)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b7cbfff6630291617d54baf62932eb2b5c2f454",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the first block and the feedback rule, counts each distinct contiguous factor of a given length once, and requires the count divided by length to grow without bound in the limit.",
+      "credit": "Yubo Ding posed the question and reported numerical counts for the specified sequence. Ding cites John M. Campbell and Benoît Cloitre for the general ternary balance setting.",
+      "motivation": "A ternary recurrence can use the values it generates to shift the positions of earlier letters it reads. Ding asks whether the distinct factor count of a specific binary sequence with this feedback eventually exceeds every constant multiple of the factor length.",
+      "statement": "Let $a:\\mathbb{N}_0\\to\\{0,1\\}$ be the sequence defined below. For each length $\\ell\\ge 1$, define its factor complexity by\n$$\np_a(\\ell)=\\left|\\left\\{(a(i),a(i+1),\\ldots,a(i+\\ell-1)):i\\in\\mathbb{N}_0\\right\\}\\right|.\n$$\nProve that $p_a(\\ell)=\\omega(\\ell)$, that is,\n$$\n\\lim_{\\ell\\to\\infty}\\frac{p_a(\\ell)}{\\ell}=+\\infty.\n$$",
+      "title": "Ding’s question on the superlinear factor complexity of a base-three balanced feedback sequence"
+    },
+    "zh": {
+      "contribution": "形式化固定初始块和反馈递推，将给定长度的每个不同连续因子只计一次，并要求因子数与长度的比值趋向正无穷。",
+      "credit": "丁宇博提出本题并报告了指定序列的数值计数。他引用约翰·坎贝尔与伯努瓦·克卢瓦特的工作作为一般三进制平衡规则的背景。",
+      "motivation": "三进制递推可用序列自身的值调整读取较早项的位置。丁宇博询问指定的二值反馈序列中，不同因子的个数是否最终超过因子长度的任意常数倍。",
+      "statement": "设 $a:\\mathbb{N}_0\\to\\{0,1\\}$ 为下文定义的序列。对每个长度 $\\ell\\ge 1$，其因子复杂度为\n$$\np_a(\\ell)=\\left|\\left\\{(a(i),a(i+1),\\ldots,a(i+\\ell-1)):i\\in\\mathbb{N}_0\\right\\}\\right|.\n$$\n证明 $p_a(\\ell)=\\omega(\\ell)$，即\n$$\n\\lim_{\\ell\\to\\infty}\\frac{p_a(\\ell)}{\\ell}=+\\infty.\n$$",
+      "title": "Yubo Ding 的三进制平衡反馈序列因子复杂度超线性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-082034-A50E-DingBalancedTernaryFactorComplexitySuperlinear",
+  "review_scope": {
+    "boundary_cases": "The fixed initial block covers positions zero through two. The earliest recursive indices are nonnegative and every tested factor length is positive.",
+    "correspondence": {
+      "conclusion": "For every multiplier, all sufficiently large factor lengths have a factor count strictly greater than the multiplier times the length.",
+      "correspondence": "The initial values and earlier-block dependence specify a unique sequence. The finite-word cardinality and eventual threshold quantifiers give the requested limit.",
+      "definitions": "Definition two counts distinct contiguous factors of the infinite word. The Lean subtype requires a word of the specified length to occur at some nonnegative starting index.",
+      "hypotheses": "The sequence has binary letters and starts with zero, one and one. The three feedback equations apply to each positive block number and preserve the balance of each aligned triple.",
+      "reviewer": "site-review-nzDIOnYeU96B57MM-bWZvmCMMhYlABcPD917_zm85aA",
+      "scope": "The claim concerns the specified sequence and the requested superlinear order. Ding’s quadratic fit and length-eighty count are empirical context.",
+      "source_statement": "Yubo Ding explicitly requests superlinear factor complexity for the specified balanced binary sequence in section thirteen, question two, page forty-one of arXiv version one."
+    },
+    "dependencies": "The target imports Mathlib for natural arithmetic, finite types of positions and letters, and the cardinality of the subtype of occurring words.",
+    "domains": "The indices, lengths and thresholds are natural numbers. The letters are binary. The growth claim concerns positive factor lengths.",
+    "nonvacuity": "The recurrence constructs a unique infinite word block by block. The factor set always has an occurrence starting at zero and the threshold tests infinitely many lengths.",
+    "preparer": "site-publication-2b7cbfff6630291617d54baf62932eb2b5c2f454",
+    "reviewer": "site-review-nzDIOnYeU96B57MM-bWZvmCMMhYlABcPD917_zm85aA",
+    "source_sha256": "eeeac2abc47bbadb8633e10bfe74079d2363869aa3e05c7bf31a1c82b46f782c",
+    "target_digest": "7c2cda264a2990f4d880518ab9150894d53e8eeb4ecfa93473440540ec0937fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yubo Ding"
+    ],
+    "locator": "Section thirteen, question two, page forty-one. 第十三节第二问，第四十一页。",
+    "path": "README.md",
+    "prior_credit": "Yubo Ding formulated the question and reported numerical factor counts for this sequence. Yubo Ding 提出此问，并报告了该序列的因子计数数据。",
+    "revision": "2b7cbfff6630291617d54baf62932eb2b5c2f454",
+    "sha256": "eeeac2abc47bbadb8633e10bfe74079d2363869aa3e05c7bf31a1c82b46f782c"
+  },
+  "source_digest": "eeeac2abc47bbadb8633e10bfe74079d2363869aa3e05c7bf31a1c82b46f782c",
+  "sources": {
+    "README.md": {
+      "sha256": "eeeac2abc47bbadb8633e10bfe74079d2363869aa3e05c7bf31a1c82b46f782c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → Fin 2,\n    a 0 = 0 ∧ a 1 = 1 ∧ a 2 = 1 ∧\n    (∀ n : ℕ, 1 ≤ n →\n      a (3 * n) = a (3 * n - 1 - (a n).val) ∧\n      a (3 * n + 1) = a (3 * n - 2 - (a n).val) ∧\n      (a (3 * n + 2)).val = 2 - (a (3 * n)).val - (a (3 * n + 1)).val) ∧\n    ∀ C : ℕ, ∃ N : ℕ, 1 ≤ N ∧ ∀ ℓ : ℕ, N ≤ ℓ →\n      C * ℓ < Nat.card {w : Fin ℓ → Fin 2 //\n        ∃ i : ℕ, ∀ j : Fin ℓ, w j = a (i + j.val)}\n",
+    "state": "preparing",
+    "target_digest": "7c2cda264a2990f4d880518ab9150894d53e8eeb4ecfa93473440540ec0937fb"
+  },
+  "target_id": "proposition"
+}
